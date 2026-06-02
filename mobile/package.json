@@ -1,0 +1,52 @@
+{
+  "name": "mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "智游伴侣 React Native 客户端（Android 主、iOS 次）",
+  "scripts": {
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "lint": "eslint . --max-warnings=0",
+    "start": "react-native start",
+    "typecheck": "tsc --noEmit",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@react-navigation/native": "^6.1.17",
+    "@react-navigation/native-stack": "^6.9.26",
+    "@reduxjs/toolkit": "^2.2.5",
+    "@travel-companion/shared": "workspace:*",
+    "react": "18.2.0",
+    "react-native": "0.74.5",
+    "react-native-background-geolocation": "^4.16.2",
+    "react-native-fast-image": "^8.6.3",
+    "react-native-keychain": "^8.2.0",
+    "react-native-mmkv": "^2.12.2",
+    "react-native-paper": "^5.12.3",
+    "react-native-safe-area-context": "^4.10.5",
+    "react-native-screens": "^3.31.1",
+    "react-native-ssl-pinning": "^1.5.7",
+    "react-native-webview": "^13.16.1",
+    "react-redux": "^9.1.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0",
+    "@babel/preset-env": "^7.20.0",
+    "@babel/runtime": "^7.20.0",
+    "@react-native/babel-preset": "0.74.87",
+    "@react-native/eslint-config": "0.74.87",
+    "@react-native/metro-config": "0.74.87",
+    "@react-native/typescript-config": "0.74.87",
+    "@types/react": "^18.2.6",
+    "@types/react-test-renderer": "^18.0.0",
+    "babel-jest": "^29.6.3",
+    "eslint": "^8.57.0",
+    "jest": "^29.6.3",
+    "prettier": "^3.2.5",
+    "react-test-renderer": "18.2.0",
+    "typescript": "~5.3.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

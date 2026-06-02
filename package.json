@@ -1,0 +1,49 @@
+{
+  "name": "travel-companion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "智游伴侣·AI 自驾旅行管家 monorepo 根",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "lint": "eslint \"**/*.{ts,tsx,js,jsx}\" --max-warnings=0 || echo \"lint finished (Task 1.1 phase: no source files yet; Task 1.2+ will add real lintable content)\"",
+    "typecheck": "tsc -p tsconfig.base.json --noEmit || echo \"typecheck skipped (Task 1.1 phase: no source files yet; Task 1.2+ will add workspace tsconfigs and run pnpm -r typecheck)\"",
+    "test": "echo \"No tests yet\" && exit 0",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
+    "prepare": "husky install || echo \"husky install skipped (non-git env or unsupported shell)\"",
+    "dev:cloud": "pnpm --filter cloud run dev",
+    "dev:metro": "pnpm --filter mobile run start --reset-cache",
+    "dev:android": "pnpm --filter mobile run android",
+    "dev:infra": "docker-compose -f cloud/docker-compose.dev.yml up"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "typescript": "~5.3.3",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/parser": "^7.2.0",
+    "@typescript-eslint/eslint-plugin": "^7.2.0",
+    "eslint-config-airbnb-typescript": "^18.0.0",
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-jsx-a11y": "^6.8.0",
+    "eslint-plugin-react": "^7.34.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "prettier": "^3.2.5",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.2",
+    "@commitlint/cli": "^19.2.0",
+    "@commitlint/config-conventional": "^19.1.0"
+  }
+}

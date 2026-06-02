@@ -1,0 +1,28 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-native",
+    "lib": ["ES2022", "DOM"],
+    "types": ["react-native", "jest"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2022",
+    "baseUrl": ".",
+    "paths": {
+      "@travel-companion/shared": ["../packages/shared/src"],
+      "@travel-companion/shared/*": ["../packages/shared/src/*"]
+    },
+    "rootDir": ".",
+    "resolveJsonModule": true,
+    "allowJs": false,
+    "noEmit": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true
+  },
+  "include": ["App.tsx", "index.js", "src/**/*", "__tests__/**/*"],
+  "exclude": ["node_modules", "android", "ios", "dist", "build"]
+}

@@ -1,0 +1,45 @@
+# 本地开发基础设施 — PostgreSQL + Redis
+# 启动：pnpm run dev:infra（从项目根目录）
+# 或：docker-compose -f cloud/docker-compose.dev.yml up
+#
+# 注意：如果宿主机已有 PostgreSQL / Redis 服务在运行，
+# 可以跳过此文件直接使用本地服务（参考 cloud/.env）。
+
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: travel_pg_dev
+    restart: unless-stopped
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: Travel
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d Travel']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: travel_redis_dev
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pg_data:
+  redis_data:
